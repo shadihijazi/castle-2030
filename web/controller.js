@@ -1,7 +1,6 @@
-import peerjs from 'peerjs';
+import { Peer } from 'peerjs';
 import { blankControls, normalisePlayerSlot, peerIdForRoom } from './remote-protocol.js';
 
-const { Peer } = peerjs;
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const params = new URLSearchParams(window.location.search);

@@ -26,6 +26,7 @@ assert.doesNotMatch(game, /Castle-1\.rom|\.rom["']/i, 'The app must not embed or
 assert.doesNotMatch(game, /fetch\s*\(/, 'Authored game logic must not fetch remote assets');
 assert.match(bundle, /Castle 2030 v2\.0 TV runtime/);
 assert.doesNotMatch(bundle, /^\s*(?:import|export)\s/m, 'Android runtime must be a classic bundled script');
+assert.doesNotMatch(bundle, /var\s*\{\s*Peer\s*\}\s*=/, 'TV runtime must bundle the Peer constructor directly');
 assert.match(game, /dataset\.gameReady = ['"]true['"]/, 'Runtime readiness marker is required');
 assert.match(css, /@media \(orientation: portrait\)/, 'Landscape rotation guidance is required');
 assert.match(css, /@media \(orientation: landscape\) and \(max-height: 380px\)/, 'Ultra-short landscape layout is required');
@@ -35,6 +36,7 @@ assert.match(controllerHtml, /data-control=["']start["']/);
 assert.match(controllerHtml, /data-control=["']select["']/);
 assert.match(controllerHtml, /<script src="\.\/controller\.bundle\.js" defer><\/script>/);
 assert.match(controllerBundle, /Castle 2030 v2\.0 phone controller/);
+assert.doesNotMatch(controllerBundle, /var\s*\{\s*Peer\s*\}\s*=/, 'Controller runtime must bundle the Peer constructor directly');
 assert.match(controllerCss, /\.face-buttons/);
 
 await Promise.all([

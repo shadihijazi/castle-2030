@@ -1,4 +1,4 @@
-import peerjs from 'peerjs';
+import { Peer } from 'peerjs';
 import QRCode from 'qrcode';
 import {
   blankControls,
@@ -7,8 +7,6 @@ import {
   parseControllerMessage,
   peerIdForRoom
 } from './remote-protocol.js';
-
-const { Peer } = peerjs;
 
 export class TvPairing {
   constructor({ onInput, onSlotChange, onStatus, onAction } = {}) {

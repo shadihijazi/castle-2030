@@ -4710,7 +4710,6 @@
       this._api.listAllPeers().then((peers) => cb(peers)).catch((error) => this._abort((0, $78455e22dea96b8c$export$9547aaa2e39030ff).ServerError, error));
     }
   };
-  var $dd0187d7f28e386f$export$2e2bcd8739ae039 = (0, $416260bce337df90$export$ecd1fc136c422448);
 
   // web/remote-protocol.js
   var ROOM_PREFIX = "castle-2030-";
@@ -4741,7 +4740,6 @@
   }
 
   // web/controller.js
-  var { Peer } = $dd0187d7f28e386f$export$2e2bcd8739ae039;
   var $ = (selector) => document.querySelector(selector);
   var $$ = (selector) => [...document.querySelectorAll(selector)];
   var params = new URLSearchParams(window.location.search);
@@ -4809,7 +4807,7 @@
     showController();
     setStatus("connecting", "Connecting");
     if (peer && !peer.destroyed) peer.destroy();
-    peer = new Peer(void 0, { debug: 0 });
+    peer = new $416260bce337df90$export$ecd1fc136c422448(void 0, { debug: 0 });
     peer.on("open", () => openDataConnection());
     peer.on("error", () => {
       setStatus("error", "Connection lost");

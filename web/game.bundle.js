@@ -7421,11 +7421,9 @@
       this._api.listAllPeers().then((peers) => cb(peers)).catch((error) => this._abort((0, $78455e22dea96b8c$export$9547aaa2e39030ff).ServerError, error));
     }
   };
-  var $dd0187d7f28e386f$export$2e2bcd8739ae039 = (0, $416260bce337df90$export$ecd1fc136c422448);
 
   // web/tv-pairing.js
   var import_qrcode = __toESM(require_browser(), 1);
-  var { Peer } = $dd0187d7f28e386f$export$2e2bcd8739ae039;
   var TvPairing = class {
     constructor({ onInput, onSlotChange, onStatus, onAction } = {}) {
       this.onInput = onInput || (() => {
@@ -7452,7 +7450,7 @@
       this.openPeer();
     }
     openPeer() {
-      this.peer = new Peer(peerIdForRoom(this.room), { debug: 0 });
+      this.peer = new $416260bce337df90$export$ecd1fc136c422448(peerIdForRoom(this.room), { debug: 0 });
       this.peer.on("open", () => {
         this.ready = true;
         this.onStatus({ state: "ready", message: "Ready for two controllers", room: this.room });
