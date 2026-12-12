@@ -1,12 +1,12 @@
-const CACHE_NAME = 'castle-2030-tv-v2.0.1';
+const CACHE_NAME = 'castle-2030-tv-v2.0.2';
 const LOCAL_ASSETS = [
   './',
   './index.html',
   './controller.html',
-  './styles.css?v=2.0.1',
-  './controller.css?v=2.0.1',
-  './game.bundle.js?v=2.0.1',
-  './controller.bundle.js?v=2.0.1',
+  './styles.css?v=2.0.2',
+  './controller.css?v=2.0.2',
+  './game.bundle.js?v=2.0.2',
+  './controller.bundle.js?v=2.0.2',
   './manifest.webmanifest',
   './assets/icon.svg',
   './assets/icon.png'
@@ -23,7 +23,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
-      .then((clients) => Promise.allSettled(clients.map((client) => client.navigate(client.url))))
+      .then((clients) => {
+        // Start the one-time refresh, but do not await navigation from inside
+        // activation: doing so can deadlock the page waiting for this worker.
+        clients.forEach((client) => client.navigate(client.url).catch(() => {}));
+      })
   );
 });
 

@@ -1,4 +1,4 @@
-/* Castle 2030 v2.0.1 phone controller — generated from web/controller.js */
+/* Castle 2030 v2.0.2 phone controller — generated from web/controller.js */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;

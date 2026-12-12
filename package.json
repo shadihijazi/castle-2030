@@ -1,6 +1,6 @@
 {
   "name": "castle-2030",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "type": "module",
   "description": "A clean-room 100-room puzzle-platform game for TV, browser and Android, with two paired phones as controllers.",

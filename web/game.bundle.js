@@ -1,4 +1,4 @@
-/* Castle 2030 v2.0.1 TV runtime — generated from web/game.js */
+/* Castle 2030 v2.0.2 TV runtime — generated from web/game.js */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
