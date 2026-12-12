@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#d6d4dc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Castle 2030 Controller</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./controller.css">
+</head>
+<body>
+  <main id="controller-app">
+    <section id="join-panel" class="join-panel" aria-labelledby="join-title">
+      <img src="./assets/icon.svg" alt="" class="join-icon">
+      <p class="kicker">CASTLE 2030</p>
+      <h1 id="join-title">Join the TV</h1>
+      <p>Enter the six-character code shown on the television.</p>
+      <label for="room-input">Room code</label>
+      <input id="room-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="A2BC9Z">
+      <fieldset>
+        <legend>Controller</legend>
+        <label><input type="radio" name="player" value="1"> Player 1</label>
+        <label><input type="radio" name="player" value="2"> Player 2</label>
+        <label><input type="radio" name="player" value="" checked> First free</label>
+      </fieldset>
+      <button id="join-button" type="button">Connect controller</button>
+      <p id="join-error" class="join-error" role="alert"></p>
+    </section>
+
+    <section id="gamepad" class="gamepad hidden" aria-label="Castle 2030 game controller">
+      <header class="controller-header">
+        <div>
+          <strong>CASTLE <span>2030</span></strong>
+          <small id="room-label">ROOM ————</small>
+        </div>
+        <div id="connection-pill" class="connection-pill connecting">
+          <i aria-hidden="true"></i>
+          <span id="connection-text">Connecting</span>
+        </div>
+        <div id="player-badge" class="player-badge">P?</div>
+      </header>
+
+      <div class="shoulder-row" aria-label="Shoulder buttons">
+        <button type="button" data-control="l" class="pad-button shoulder">L</button>
+        <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" data-control="r" class="pad-button shoulder">R</button>
+      </div>
+
+      <div class="controller-face">
+        <div class="dpad" aria-label="Direction pad">
+          <button type="button" data-control="up" class="pad-button d-up" aria-label="Up">▲</button>
+          <button type="button" data-control="left" class="pad-button d-left" aria-label="Left">◀</button>
+          <div class="d-centre" aria-hidden="true"></div>
+          <button type="button" data-control="right" class="pad-button d-right" aria-label="Right">▶</button>
+          <button type="button" data-control="down" class="pad-button d-down" aria-label="Down">▼</button>
+        </div>
+
+        <div class="system-buttons">
+          <div><button type="button" data-control="select" class="pad-button system"></button><span>SELECT · MAP</span></div>
+          <div><button type="button" data-control="start" class="pad-button system"></button><span>START · PAUSE</span></div>
+        </div>
+
+        <div class="face-buttons" aria-label="Action buttons">
+          <button type="button" data-control="x" class="pad-button face x-button">X</button>
+          <button type="button" data-control="y" class="pad-button face y-button">Y</button>
+          <button type="button" data-control="a" class="pad-button face a-button">A</button>
+          <button type="button" data-control="b" class="pad-button face b-button">B</button>
+        </div>
+      </div>
+
+      <footer>
+        <span>A / B · JUMP</span>
+        <span>L · RESTART</span>
+        <span>Y · VISUAL ERA</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./controller.bundle.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "castle-2030",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A clean-room 100-room puzzle-platform game for TV, browser and Android, with two paired phones as controllers.",
+  "scripts": {
+    "bundle:runtime": "node scripts/bundle-runtime.mjs",
+    "test": "npm run bundle:runtime && node tests/validate-levels.mjs && node tests/remote-protocol.mjs && node tests/smoke-html.mjs",
+    "test:browser": "npm run bundle:runtime && node tests/browser-smoke.mjs",
+    "prepare:android": "node scripts/prepare-android-build.mjs",
+    "build:apk": "npm run test && npm run prepare:android && nitron build --target android",
+    "build:pwa": "npm run test && nitron build --target pwa",
+    "build:all": "npm run test && npm run prepare:android && nitron build --target all"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "nitron": "1.3.0",
+    "playwright-core": "^1.57.0"
+  },
+  "nitron": {
+    "name": "Castle 2030",
+    "packageId": "com.castlelab.castle2030",
+    "entry": "web/index.html",
+    "orientation": "landscape"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5",
+    "qrcode": "^1.5.4"
+  }
+}

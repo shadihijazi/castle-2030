@@ -1,0 +1,19 @@
+{
+  "name": "Castle 2030: The Clockwork Keep",
+  "short_name": "Castle 2030",
+  "description": "A 100-room puzzle-platform adventure for one or two players, with paired phones as controllers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050711",
+  "theme_color": "#080b18",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

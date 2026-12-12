@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.nitron-cache/
+tmp/
+output/
+release/*.apk
+release/*.zip
+release/*.pdf
+release/SHA256SUMS.txt
+npm-debug.log*

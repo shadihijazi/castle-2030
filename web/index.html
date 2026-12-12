@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#080b18">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Castle 2030</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app" aria-label="Castle 2030 game">
+    <section id="game-shell">
+      <canvas id="game" width="1920" height="1080" aria-label="Castle game world"></canvas>
+
+      <div id="top-actions" class="game-ui hidden" aria-label="Game actions">
+        <button id="pair-button" class="icon-button" aria-label="Pair phone controllers" title="Phone controllers">
+          <span aria-hidden="true">⌁</span>
+        </button>
+        <button id="map-button" class="icon-button" aria-label="Open castle map" title="Map (M)">
+          <span aria-hidden="true">▦</span>
+        </button>
+        <button id="pause-button" class="icon-button" aria-label="Pause game" title="Pause (Esc)">
+          <span aria-hidden="true">Ⅱ</span>
+        </button>
+      </div>
+
+      <div id="remote-status" class="remote-status hidden" aria-live="polite">
+        <span id="remote-p1" class="remote-player">P1</span>
+        <span id="remote-p2" class="remote-player">P2</span>
+      </div>
+
+      <div id="touch-controls" class="game-ui hidden" aria-label="Touch controls">
+        <div class="dpad" aria-label="Movement pad">
+          <button data-control="left" class="control left" aria-label="Move left">◀</button>
+          <button data-control="up" class="control up" aria-label="Climb up">▲</button>
+          <button data-control="down" class="control down" aria-label="Climb down">▼</button>
+          <button data-control="right" class="control right" aria-label="Move right">▶</button>
+        </div>
+        <button data-control="jump" id="jump-button" class="control jump" aria-label="Jump">
+          <span>JUMP</span>
+        </button>
+      </div>
+
+      <section id="main-menu" class="overlay menu-overlay active" aria-labelledby="game-title">
+        <div class="menu-card hero-card">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="./assets/icon.svg" alt="">
+          </div>
+          <p class="eyebrow">A TWO-PLAYER CASTLE FOR THE BIG SCREEN</p>
+          <h1 id="game-title">CASTLE <span>2030</span></h1>
+          <p class="subtitle">The Clockwork Keep</p>
+          <p class="menu-copy">Explore one hundred puzzle rooms alone or together. Put the castle on a TV, scan once on each phone, and turn both phones into 16-bit gamepads.</p>
+          <div class="menu-actions">
+            <button id="continue-button" class="primary">Continue journey</button>
+            <button id="new-game-button" class="secondary">New journey</button>
+            <button id="tv-play-button" class="pairing-cta">Pair phones for TV play</button>
+          </div>
+          <div class="menu-links">
+            <button id="how-button" class="text-button">How to play</button>
+            <button id="classroom-button" class="text-button">Classroom notes</button>
+          </div>
+          <p class="version">Original code, art and audio · TV edition v2.0</p>
+        </div>
+      </section>
+
+      <section id="pause-overlay" class="overlay" aria-labelledby="pause-title">
+        <div class="menu-card compact-card">
+          <p class="eyebrow">JOURNEY SUSPENDED</p>
+          <h2 id="pause-title">Paused</h2>
+          <div class="stacked-actions">
+            <button id="resume-button" class="primary">Resume</button>
+            <button id="restart-button" class="secondary">Restart room</button>
+            <button id="pause-map-button" class="secondary">Castle map</button>
+          </div>
+          <fieldset class="settings-grid">
+            <legend>Experience</legend>
+            <label><input id="audio-setting" type="checkbox"> <span>Sound</span></label>
+            <label><input id="haptics-setting" type="checkbox"> <span>Haptics</span></label>
+            <label><input id="motion-setting" type="checkbox"> <span>Reduce motion</span></label>
+            <label><input id="contrast-setting" type="checkbox"> <span>High contrast</span></label>
+            <label><input id="retro-setting" type="checkbox"> <span>1986 palette</span></label>
+            <label><input id="assist-setting" type="checkbox"> <span>Assist mode</span></label>
+          </fieldset>
+          <button id="menu-button" class="text-button">Return to title</button>
+        </div>
+      </section>
+
+      <section id="map-overlay" class="overlay" aria-labelledby="map-title">
+        <div class="menu-card wide-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">AUTOMAP</p>
+              <h2 id="map-title">The Clockwork Keep</h2>
+            </div>
+            <button data-close="map" class="close-button" aria-label="Close map">×</button>
+          </div>
+          <p class="panel-copy">Completed rooms remain available as modern fast-travel checkpoints.</p>
+          <div id="map-grid" class="map-grid" aria-label="Castle room map"></div>
+          <div class="map-legend">
+            <span><i class="current"></i> Current</span>
+            <span><i class="complete"></i> Cleared</span>
+            <span><i class="locked"></i> Unseen</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-overlay" class="overlay" aria-labelledby="how-title">
+        <div class="menu-card wide-card scroll-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PLAYER GUIDE</p>
+              <h2 id="how-title">How to play</h2>
+            </div>
+            <button data-close="how" class="close-button" aria-label="Close guide">×</button>
+          </div>
+          <div class="guide-grid">
+            <article>
+              <span class="guide-icon">↔</span>
+              <h3>Move</h3>
+              <p>Use the screen, keyboard, gamepads, or up to two paired phones.</p>
+            </article>
+            <article>
+              <span class="guide-icon">↟</span>
+              <h3>Jump</h3>
+              <p>Tap for a short hop; hold for height. A forgiving edge buffer supports precise play.</p>
+            </article>
+            <article>
+              <span class="guide-icon key-icon">⌕</span>
+              <h3>Unlock</h3>
+              <p>Azure, crimson and gold keys each open one door of the same colour.</p>
+            </article>
+            <article>
+              <span class="guide-icon">▣</span>
+              <h3>Push</h3>
+              <p>Walk into a crate to move it onto a pressure plate and open linked gates.</p>
+            </article>
+            <article>
+              <span class="guide-icon">✦</span>
+              <h3>Recover</h3>
+              <p>Memory shards are optional, but every shard brightens the final rescue.</p>
+            </article>
+            <article>
+              <span class="guide-icon">⟲</span>
+              <h3>Recover safely</h3>
+              <p>Hazards restart the room. Autosave occurs whenever a room is cleared.</p>
+            </article>
+          </div>
+          <p class="keyboard-note"><strong>Player 1:</strong> arrows/WASD + Space/Z · <strong>Player 2:</strong> IJKL + N/, · M map · R restart · Esc pause · V visual era</p>
+        </div>
+      </section>
+
+      <section id="classroom-overlay" class="overlay" aria-labelledby="classroom-title">
+        <div class="menu-card wide-card scroll-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DESIGN LAB</p>
+              <h2 id="classroom-title">What changed—and why</h2>
+            </div>
+            <button data-close="classroom" class="close-button" aria-label="Close classroom notes">×</button>
+          </div>
+          <div class="comparison-table" role="table" aria-label="Original and remake comparison">
+            <div class="comparison-row heading" role="row">
+              <span role="columnheader">1980s constraint</span>
+              <span role="columnheader">Modern response</span>
+            </div>
+            <div class="comparison-row" role="row">
+              <span role="cell">Keyboard/joystick input</span>
+              <span role="cell">Multitouch, keyboard, gamepads and two peer-to-peer phone controllers</span>
+            </div>
+            <div class="comparison-row" role="row">
+              <span role="cell">Tape-based save/load</span>
+              <span role="cell">Automatic local checkpoints and fast travel</span>
+            </div>
+            <div class="comparison-row" role="row">
+              <span role="cell">Hard-edged platform physics</span>
+              <span role="cell">Coyote time, jump buffering and variable height</span>
+            </div>
+            <div class="comparison-row" role="row">
+              <span role="cell">Fixed MSX palette and sprites</span>
+              <span role="cell">Vector-drawn lighting plus an instant 1986 palette toggle</span>
+            </div>
+            <div class="comparison-row" role="row">
+              <span role="cell">Limited accessibility options</span>
+              <span role="cell">Assist mode, reduced motion and high contrast</span>
+            </div>
+          </div>
+          <p class="panel-copy">This is a clean-room 100-room classroom adaptation: the supplied ROM informed provenance and broad mechanics, but the app contains no original ROM bytes, level layouts, graphics or music.</p>
+          <button id="toggle-era-button" class="secondary">Toggle modern / 1986 palette</button>
+        </div>
+      </section>
+
+      <section id="pair-overlay" class="overlay" aria-labelledby="pair-title">
+        <div class="menu-card wide-card pair-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TV CO-OP</p>
+              <h2 id="pair-title">Two phones. One castle.</h2>
+            </div>
+            <button data-close="pair" class="close-button" aria-label="Close phone pairing">×</button>
+          </div>
+          <div class="pair-layout">
+            <div class="qr-panel">
+              <img id="pairing-qr" alt="QR code for the Castle 2030 phone controller">
+              <p>ROOM CODE</p>
+              <strong id="pairing-code">——— ———</strong>
+              <button id="copy-controller-link" class="text-button">Copy controller link</button>
+            </div>
+            <div class="pair-instructions">
+              <ol>
+                <li>Open Castle 2030 on the television browser.</li>
+                <li>Scan this code with each phone.</li>
+                <li>Choose Player 1 and Player 2—or let the castle choose.</li>
+              </ol>
+              <div class="player-slots" aria-label="Connected phone controllers">
+                <div id="player-one-slot" class="player-slot">
+                  <i aria-hidden="true"></i>
+                  <div><strong>Player 1</strong><span>Waiting for a phone</span></div>
+                </div>
+                <div id="player-two-slot" class="player-slot player-two">
+                  <i aria-hidden="true"></i>
+                  <div><strong>Player 2</strong><span>Waiting for a phone</span></div>
+                </div>
+              </div>
+              <p id="pairing-message" class="pairing-message" aria-live="polite">Opening the castle gate…</p>
+              <div class="pair-actions">
+                <button id="start-coop-button" class="primary" disabled>Start two-player journey</button>
+                <button id="start-solo-tv-button" class="secondary">Start with one controller</button>
+              </div>
+              <p class="pair-note">Phone input travels directly to this screen using an encrypted peer-to-peer WebRTC connection. Internet is used only to introduce the devices.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="win-overlay" class="overlay" aria-labelledby="win-title">
+        <div class="menu-card hero-card win-card">
+          <div class="crown" aria-hidden="true">♛</div>
+          <p class="eyebrow">THE KEEP REMEMBERS</p>
+          <h2 id="win-title">Princess Mira is free</h2>
+          <p id="win-message" class="menu-copy"></p>
+          <div id="win-stats" class="win-stats"></div>
+          <div class="menu-actions">
+            <button id="replay-button" class="primary">Begin again</button>
+            <button id="win-menu-button" class="secondary">Title screen</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="room-banner" class="room-banner" aria-live="polite">
+        <span id="room-chapter"></span>
+        <strong id="room-name"></strong>
+        <small id="room-tip"></small>
+      </div>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="rotate-message" aria-live="polite">
+        <img src="./assets/icon.svg" alt="">
+        <strong>Turn your device sideways</strong>
+        <span>Castle 2030 is designed for landscape play.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="./game.bundle.js" defer></script>
+</body>
+</html>
