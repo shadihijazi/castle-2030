@@ -1,5 +1,10 @@
 import { Peer } from 'peerjs';
-import { blankControls, normalisePlayerSlot, peerIdForRoom } from './remote-protocol.js';
+import {
+  blankControls,
+  createControllerPeerId,
+  normalisePlayerSlot,
+  peerIdForRoom
+} from './remote-protocol.js';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -73,7 +78,9 @@ function connect() {
   showController();
   setStatus('connecting', 'Connecting');
   if (peer && !peer.destroyed) peer.destroy();
-  peer = new Peer(undefined, { debug: 0 });
+  // An explicit random ID avoids a separate anonymous-ID request to the
+  // signalling service, which is less reliable in some TV/mobile browsers.
+  peer = new Peer(createControllerPeerId(), { debug: 0 });
   peer.on('open', () => openDataConnection());
   peer.on('error', () => {
     setStatus('error', 'Connection lost');

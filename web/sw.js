@@ -1,12 +1,12 @@
-const CACHE_NAME = 'castle-2030-tv-v2.0.2';
+const CACHE_NAME = 'castle-2030-tv-v2.0.3';
 const LOCAL_ASSETS = [
   './',
   './index.html',
   './controller.html',
-  './styles.css?v=2.0.2',
-  './controller.css?v=2.0.2',
-  './game.bundle.js?v=2.0.2',
-  './controller.bundle.js?v=2.0.2',
+  './styles.css?v=2.0.3',
+  './controller.css?v=2.0.3',
+  './game.bundle.js?v=2.0.3',
+  './controller.bundle.js?v=2.0.3',
   './manifest.webmanifest',
   './assets/icon.svg',
   './assets/icon.png'

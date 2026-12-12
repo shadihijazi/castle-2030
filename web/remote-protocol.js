@@ -21,6 +21,15 @@ export function peerIdForRoom(code) {
   return `${ROOM_PREFIX}${String(code || '').trim().toLowerCase()}`;
 }
 
+export function createControllerPeerId(random = Math.random) {
+  const alphabet = '23456789abcdefghjkmnpqrstuvwxyz';
+  let token = '';
+  for (let index = 0; index < 16; index += 1) {
+    token += alphabet[Math.floor(random() * alphabet.length) % alphabet.length];
+  }
+  return `${ROOM_PREFIX}controller-${token}`;
+}
+
 export function blankControls() {
   return Object.fromEntries(CONTROL_NAMES.map((name) => [name, false]));
 }

@@ -1,4 +1,4 @@
-/* Castle 2030 v2.0.2 phone controller — generated from web/controller.js */
+/* Castle 2030 v2.0.3 phone controller — generated from web/controller.js */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4731,6 +4731,14 @@
   function peerIdForRoom(code) {
     return `${ROOM_PREFIX}${String(code || "").trim().toLowerCase()}`;
   }
+  function createControllerPeerId(random = Math.random) {
+    const alphabet = "23456789abcdefghjkmnpqrstuvwxyz";
+    let token = "";
+    for (let index = 0; index < 16; index += 1) {
+      token += alphabet[Math.floor(random() * alphabet.length) % alphabet.length];
+    }
+    return `${ROOM_PREFIX}controller-${token}`;
+  }
   function blankControls() {
     return Object.fromEntries(CONTROL_NAMES.map((name) => [name, false]));
   }
@@ -4807,7 +4815,7 @@
     showController();
     setStatus("connecting", "Connecting");
     if (peer && !peer.destroyed) peer.destroy();
-    peer = new $416260bce337df90$export$ecd1fc136c422448(void 0, { debug: 0 });
+    peer = new $416260bce337df90$export$ecd1fc136c422448(createControllerPeerId(), { debug: 0 });
     peer.on("open", () => openDataConnection());
     peer.on("error", () => {
       setStatus("error", "Connection lost");

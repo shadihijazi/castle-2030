@@ -19,13 +19,13 @@ for (const id of [
   assert.match(html, new RegExp(`id=["']${id}["']`), `index.html is missing #${id}`);
 }
 
-assert.match(html, /<script src="\.\/game\.bundle\.js\?v=2\.0\.2" defer><\/script>/);
+assert.match(html, /<script src="\.\/game\.bundle\.js\?v=2\.0\.3" defer><\/script>/);
 assert.doesNotMatch(html, /type="module"/, 'Offline Android entry must not depend on file: ES modules');
-assert.match(html, /href="\.\/styles\.css\?v=2\.0\.2"/);
+assert.match(html, /href="\.\/styles\.css\?v=2\.0\.3"/);
 assert.doesNotMatch(html, /https?:\/\//, 'Runtime HTML must not depend on the network');
 assert.doesNotMatch(game, /Castle-1\.rom|\.rom["']/i, 'The app must not embed or fetch the supplied ROM');
 assert.doesNotMatch(game, /fetch\s*\(/, 'Authored game logic must not fetch remote assets');
-assert.match(bundle, /Castle 2030 v2\.0\.2 TV runtime/);
+assert.match(bundle, /Castle 2030 v2\.0\.3 TV runtime/);
 assert.doesNotMatch(bundle, /^\s*(?:import|export)\s/m, 'Android runtime must be a classic bundled script');
 assert.doesNotMatch(bundle, /var\s*\{\s*Peer\s*\}\s*=/, 'TV runtime must bundle the Peer constructor directly');
 assert.match(game, /dataset\.gameReady = ['"]true['"]/, 'Runtime readiness marker is required');
@@ -35,14 +35,14 @@ assert.match(css, /overflow-y: auto/, 'Menu cards must remain scrollable on cons
 assert.match(controllerHtml, /id=["']gamepad["']/);
 assert.match(controllerHtml, /data-control=["']start["']/);
 assert.match(controllerHtml, /data-control=["']select["']/);
-assert.match(controllerHtml, /<script src="\.\/controller\.bundle\.js\?v=2\.0\.2" defer><\/script>/);
-assert.match(controllerHtml, /href="\.\/controller\.css\?v=2\.0\.2"/);
-assert.match(controllerBundle, /Castle 2030 v2\.0\.2 phone controller/);
+assert.match(controllerHtml, /<script src="\.\/controller\.bundle\.js\?v=2\.0\.3" defer><\/script>/);
+assert.match(controllerHtml, /href="\.\/controller\.css\?v=2\.0\.3"/);
+assert.match(controllerBundle, /Castle 2030 v2\.0\.3 phone controller/);
 assert.doesNotMatch(controllerBundle, /var\s*\{\s*Peer\s*\}\s*=/, 'Controller runtime must bundle the Peer constructor directly');
 assert.match(controllerCss, /\.face-buttons/);
-assert.match(serviceWorker, /castle-2030-tv-v2\.0\.2/);
+assert.match(serviceWorker, /castle-2030-tv-v2\.0\.3/);
 assert.match(serviceWorker, /event\.request\.mode === ['"]navigate['"]/);
-assert.match(serviceWorker, /game\.bundle\.js\?v=2\.0\.2/);
+assert.match(serviceWorker, /game\.bundle\.js\?v=2\.0\.3/);
 assert.doesNotMatch(serviceWorker, /Promise\.allSettled\([^;]*client\.navigate/s, 'Activation must not await client navigation');
 
 await Promise.all([
