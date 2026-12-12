@@ -17,13 +17,13 @@ await Promise.all([
     ...shared,
     entryPoints: ['web/game.js'],
     outfile: 'web/game.bundle.js',
-    banner: { js: '/* Castle 2030 v2.0 TV runtime — generated from web/game.js */' }
+    banner: { js: '/* Castle 2030 v2.0.1 TV runtime — generated from web/game.js */' }
   }),
   build({
     ...shared,
     entryPoints: ['web/controller.js'],
     outfile: 'web/controller.bundle.js',
-    banner: { js: '/* Castle 2030 v2.0 phone controller — generated from web/controller.js */' }
+    banner: { js: '/* Castle 2030 v2.0.1 phone controller — generated from web/controller.js */' }
   })
 ]);
 
