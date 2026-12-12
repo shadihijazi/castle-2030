@@ -2,11 +2,13 @@
 
 **Castle 2030: The Clockwork Keep** is a clean-room, 100-room puzzle-platform game for televisions, browsers and Android. It can be played solo, with a keyboard or physical gamepad, or as two-player co-op using two paired phones as 16-bit-style controllers.
 
+**Play now:** [shadihijazi.github.io/castle-2030](https://shadihijazi.github.io/castle-2030/)
+
 The code, levels, interface, graphics and synthesised audio are original. The historical MSX cartridge informed provenance and broad design grammar only; no ROM bytes, original machine code, room data, sprites or music are included.
 
 ## Play on a TV with two phones
 
-1. Open the Castle 2030 web app in the TV browser.
+1. Open the [Castle 2030 web app](https://shadihijazi.github.io/castle-2030/) in the TV browser.
 2. Choose **Pair phones for TV play**.
 3. Scan the QR code with each phone. A six-character room code is available when scanning is inconvenient.
 4. Let the phones take the first free places, or explicitly choose Player 1 and Player 2.
